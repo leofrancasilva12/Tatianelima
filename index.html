@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ede2d3">
+<meta name="color-scheme" content="light">
+<title>Avaliação Tatiane Lima (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --f-head:'Cormorant Garamond',serif; --f-body:'Jost',system-ui,sans-serif; --f-name:'Cormorant Garamond',serif; --name-size:40px; --fsa:.5; --head-w:500;
+    --cream:#f2ece3; --cream2:#e6dccf; --card:#fbf8f3; --paper:#f7f1e8;
+    --brown:#4a3427; --gold:#a8794a; --gold2:#c19a6b; --line:#e2d6c6; --muted:#8a7766; --safe:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:var(--f-body);font-size-adjust:var(--fsa);color:var(--brown);
+    background:radial-gradient(1100px 600px at 50% -10%,#fffaf2,var(--cream) 55%,var(--cream2))}
+  .stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* apresentação (tela larga) */
+  .pitch{display:none;text-align:center;margin-bottom:30px;max-width:620px;padding:0 20px;min-height:150px}
+  .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:14px;justify-content:center}
+  .eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:var(--gold2);opacity:.6}
+  .pitch h1{font-family:var(--f-head);font-weight:500;font-size:42px;line-height:1.08;margin-top:16px;transition:opacity .45s ease}
+  .pitch h1 em{color:var(--gold);font-style:italic}
+  .pitch .eyebrow,.pitch h1{transition:opacity .45s ease}
+  .pitch.out .eyebrow,.pitch.out h1{opacity:0}
+
+  /* celular */
+  .phone{position:relative;width:100%;height:100vh;height:100dvh;background:var(--paper);overflow:hidden}
+  .island,.status{display:none}
+  .screen{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+  .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;scrollbar-width:none}
+  .view::-webkit-scrollbar{display:none}
+  .view.on{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* home: foto + nome */
+  .hero{position:relative;height:330px;
+    background:radial-gradient(60% 55% at 50% 38%,rgba(255,236,208,.9),rgba(255,236,208,0) 70%),linear-gradient(160deg,#c9a47c,#6a4a38 70%);
+    background-size:cover;background-position:center top}
+  .hero{overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 12%;z-index:0}
+  .hero .mono{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--f-head);font-style:italic;font-size:130px;color:rgba(255,246,232,.85);line-height:1}
+  .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:84px;z-index:2;background:linear-gradient(#ede2d3,rgba(237,226,211,.55) 45%,rgba(237,226,211,0));pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(247,241,232,0) 40%,rgba(247,241,232,.9) 80%,var(--paper) 100%)}
+  .head{position:relative;margin-top:-92px;text-align:center;padding:0 24px;z-index:2}
+  .name{font-family:var(--f-name);font-weight:var(--head-w);font-size:var(--name-size);line-height:1.05;letter-spacing:.01em}
+  .role{font-family:var(--f-head);color:var(--brown);font-size:18px;margin-top:6px}
+  .rule{width:64px;height:1px;background:var(--gold2);margin:10px auto 10px}
+  .desc{font-size:12px;color:var(--muted);line-height:1.5;max-width:270px;margin:0 auto}
+  .icons{display:flex;gap:12px;justify-content:center;margin:16px 0}
+  .ic{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.65);display:grid;place-items:center;color:var(--brown);text-decoration:none;box-shadow:0 6px 14px -10px rgba(74,52,39,.5)}
+  .body{padding:0 20px 8px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid var(--brown);border-radius:14px;padding:15px 12px;cursor:pointer;text-decoration:none;
+    background:var(--brown);color:#f7f1e8;font:500 12.5px var(--f-body);letter-spacing:.01em;white-space:nowrap;box-shadow:none;transition:background .2s,color .2s,transform .15s}
+  .btn:hover{background:transparent;color:var(--brown)}
+  .btn:active{transform:scale(.98)}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .btn svg{width:15px;height:15px}
+
+  .links{display:grid;gap:11px;margin-top:16px}
+  .lk{display:flex;align-items:center;gap:13px;width:100%;text-align:left;text-decoration:none;color:inherit;font-family:inherit;cursor:pointer;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:0 10px 22px -16px rgba(74,52,39,.5);transition:transform .15s}
+  .lk:active{transform:scale(.985)}
+  .aic{flex:none;width:38px;height:38px;border-radius:12px;background:#f0e8dc;border:1px solid var(--line);display:grid;place-items:center;color:var(--brown)}
+  .lk .tag{font-size:9.5px;letter-spacing:.22em;color:var(--brown);font-weight:600;text-transform:uppercase}
+  .lk .tx{font-size:12px;line-height:1.4;color:var(--muted);margin-top:3px}
+  .lk .ar{margin-left:auto;color:var(--muted);font-size:16px}
+
+  .foot{text-align:center;padding:26px 20px 30px}
+  .foot .cn{font-size:9.5px;letter-spacing:.3em;color:var(--brown);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center}
+  .foot .cn::before,.foot .cn::after{content:"";width:44px;height:1px;background:var(--line)}
+  .foot .icons{margin:14px 0 12px}
+  .foot .ic{width:36px;height:36px;border-radius:12px}
+  .foot small{font-size:10.5px;color:var(--muted)}
+
+  /* telas internas */
+  .sub{padding:calc(var(--safe) + 6px) 20px 0}
+  .bk{background:none;border:0;color:var(--muted);font:500 12px var(--f-body);cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+  .sub h2{font-family:var(--f-head);font-weight:500;font-size:31px;line-height:1.1;text-align:center;margin-top:8px}
+  .sub .lead{font-size:12.5px;color:var(--muted);line-height:1.5;text-align:center;margin:8px auto 18px;max-width:280px}
+  .pc{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-bottom:11px;box-shadow:0 10px 22px -16px rgba(74,52,39,.5)}
+  .pc b{display:block;font-size:14px;font-weight:600}
+  .pc span{display:block;font-size:12.2px;color:var(--muted);line-height:1.45;margin-top:5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .ph{aspect-ratio:1/1;border-radius:16px;border:1px dashed var(--gold2);background:rgba(255,255,255,.5);display:grid;place-items:center;text-align:center;font-size:11px;color:var(--muted);padding:8px;line-height:1.4}
+
+  .av{display:block;width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:50% 5%;margin:6px auto 0;border:3px solid #fff;
+    background:linear-gradient(160deg,#c9a47c,#6a4a38);box-shadow:0 14px 28px -14px rgba(74,52,39,.6)}
+  .story p{font-size:13px;line-height:1.75;color:var(--brown);margin-bottom:13px}
+  .quote{font-family:var(--f-head);font-style:italic;font-size:22px;line-height:1.25;text-align:center;color:var(--gold);
+    margin:20px 6px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500}
+  /* quiz */
+  .overlay{position:absolute;inset:0;background:rgba(74,52,39,.32);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+  .overlay.open{display:flex}
+  .sheet{width:100%;max-width:340px;background:var(--card);border-radius:22px;padding:18px 18px 20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,.8,.2,1);max-height:100%;overflow:auto}
+  @keyframes pop{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .bar{flex:1;height:3px;background:var(--line);border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s ease}
+  .close{background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer;line-height:1;padding:2px 4px}
+  .step{font-size:9.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase}
+  .q{font-size:17px;line-height:1.25;margin:7px 0 14px;font-weight:600;letter-spacing:-.01em}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;background:#fff;border:1.3px solid var(--line);border-radius:12px;padding:12px 13px;font:500 13px/1.3 var(--f-body);color:var(--brown);cursor:pointer;display:flex;gap:11px;align-items:center;transition:all .18s ease}
+  .opt::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:1.4px solid var(--gold2);transition:all .18s}
+  .opt.sel{background:#f6ead9;border-color:var(--gold)}
+  .opt.sel::before{background:var(--gold);box-shadow:inset 0 0 0 3px #f6ead9}
+  .back{background:none;border:0;color:var(--muted);font:500 11.5px var(--f-body);margin-top:14px;cursor:pointer}
+  .qfade{animation:fade .3s ease}
+  .hint{font-size:12px;color:var(--muted);line-height:1.5;margin:-4px 0 14px}
+  input[type=text]{width:100%;border:1.3px solid var(--line);border-radius:12px;padding:13px;font:500 14px var(--f-body);background:#fff;color:var(--brown);outline:none;margin-bottom:12px}
+  input[type=text]:focus{border-color:var(--gold)}
+  .fl{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 5px 2px}
+  .lgpd{font-size:10.5px;color:var(--muted);text-align:center;margin-top:10px}
+  .sheet input[type=text]{margin-bottom:11px}
+
+
+
+  /* ficha de anamnese dentro da folha */
+  .qb{margin-bottom:17px}
+  .qt{font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:9px}
+  .opt.chk::before{border-radius:4px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .sd{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+  textarea{width:100%;border:1.3px solid var(--line);border-radius:12px;padding:12px 13px;font:500 13.5px var(--f-body);background:#fff;color:var(--brown);outline:none;resize:none}
+  textarea:focus{border-color:var(--gold)}
+  .dt{margin-top:10px}.dt[hidden]{display:none}
+  .msg{font-size:12.5px;color:var(--gold);font-weight:600;margin-bottom:8px}
+  .alert{background:#f6ead9;border:1px solid var(--gold2);border-radius:12px;padding:11px 13px;font-size:11.5px;line-height:1.55;margin-bottom:14px}
+  .sheet .q{font-size:16.5px}
+  .sheet .btn{margin-top:4px}
+  .btn.ghost{background:transparent;color:var(--brown);border:1.3px solid var(--gold2);box-shadow:none;margin-top:8px}
+  #v-home.on{display:flex;flex-direction:column}
+  #v-home .hero{height:auto;flex:1 0 320px}
+  #v-home .body{padding:0 20px 30px}
+  /* ===== animações (sutis) ===== */
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 70ms + 120ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero img{animation:photoIn 1.1s cubic-bezier(.2,.7,.2,1) backwards,breathe 9s ease-in-out 1.2s infinite alternate;transform-origin:50% 20%}
+  @keyframes photoIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+  @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.03)}}
+  .btn{position:relative;overflow:hidden}
+  .btn.shine::after{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 5.5s ease-in-out 2s infinite;pointer-events:none}
+  @keyframes shine{0%{left:-60%}30%,100%{left:130%}}
+  .lk{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+  .lk:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(74,52,39,.55);border-color:var(--gold2)}
+  .lk:active{transform:scale(.985)}
+  .lk .ar,.pc{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  .lk:hover .ar{transform:translateX(4px);color:var(--gold)}
+  .pc:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(74,52,39,.55)}
+  .ic{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  .ic:hover{transform:translateY(-3px)}
+  #v-proc.on,#v-res.on,#v-about.on{animation:slideIn .4s cubic-bezier(.2,.7,.2,1)}
+  @keyframes slideIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+  .overlay.open{animation:ofade .25s ease}
+  @keyframes ofade{from{opacity:0}to{opacity:1}}
+  .opts > *{animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards}
+  .opts > *:nth-child(1){animation-delay:.05s}.opts > *:nth-child(2){animation-delay:.11s}.opts > *:nth-child(3){animation-delay:.17s}.opts > *:nth-child(4){animation-delay:.23s}
+  .opt{transition:all .18s ease,transform .15s}
+  .opt:hover{border-color:var(--gold2);transform:translateX(3px)}
+  .opt.sel{animation:selpop .28s ease}
+  @keyframes selpop{50%{transform:scale(1.025)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ===== entrada simples: só um fade suave ===== */
+  @keyframes softIn{from{opacity:0}to{opacity:1}}
+  .rise,.hero img,.opts > *{animation:none}
+  .btn.shine::after{display:none}
+  /* ===== entrada com vídeo da Viva Mais Bella ===== */
+  .splash{position:absolute;inset:0;z-index:30;background:#ede2d3;display:grid;place-items:center;transition:opacity .9s ease;cursor:pointer}
+  .splash.out{opacity:0;pointer-events:none}
+  .splash video{width:100%;max-width:520px;aspect-ratio:1/1;object-fit:contain;display:block;
+    -webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
+  @media (min-width:760px){
+    :root{--safe:44px}
+    .stage{padding:34px 0}
+    .pitch{display:block}
+    .phone{width:322px;height:700px;border-radius:46px;border:9px solid #1c1714;box-shadow:0 40px 80px -30px rgba(74,52,39,.55),0 0 0 1.5px #3a2f28}
+    .screen{border-radius:36px}
+    .island{display:block;position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#0f0c0a;border-radius:20px;z-index:8}
+    .status{display:flex;position:absolute;top:14px;left:26px;right:26px;justify-content:space-between;font-size:11px;font-weight:600;z-index:7;color:var(--brown)}
+    .hero{height:300px}
+  }
+
+  .name,.role,h1,h2,.quote,.brand{font-size-adjust:none}
+  .name{white-space:nowrap}
+  .fonts{display:none;margin-top:22px;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:560px;padding:0 16px}
+  .fonts span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:4px;font-family:'Inter',sans-serif}
+  .fonts button{font:500 12px 'Inter',sans-serif;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--brown);border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .2s}
+  .fonts button.on{background:var(--brown);color:#f7f1e8;border-color:var(--brown)}
+  @media (min-width:760px){.fonts{display:flex}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="pitch" id="pitch">
+    <div class="eyebrow" id="eyebrow">Avaliação interativa</div>
+    <h1 id="headline">Transforme visitantes em <em>potenciais clientes</em> com uma avaliação interativa.</h1>
+  </div>
+
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+    <div class="screen" id="screen">
+
+      <!-- HOME -->
+      <div class="view on" id="v-home">
+        <div class="hero" id="photo"><div class="mono" id="mono">V</div><img id="photoimg" alt="" hidden></div>
+        <div class="head">
+          <div class="name">Tatiane Lima</div>
+          <div class="role">Biomédica</div>
+          <div class="rule"></div>
+          <p class="desc">Limpeza de pele e design de sobrancelhas com cuidado personalizado, para realçar a sua beleza com naturalidade.</p>
+          <div class="icons">
+            <a class="ic" id="icIg" aria-label="Instagram" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+            <a class="ic" id="icWa" aria-label="WhatsApp" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.6 2.6 5.5 5.6 6.2l1.2-1.2-1.8-1-.8.7c-.9-.4-1.7-1.3-2-2.2l.7-.8-1-1.8z"/></svg></a>
+          </div>
+        </div>
+        <div class="body">
+          <button class="btn " id="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Faça sua avaliação em 2 minutos</button>
+        </div>
+      </div>
+
+      <!-- ENTRADA: vídeo -->
+      <div class="splash" id="splash" aria-hidden="true">
+        <video id="splashv" src="video/abertura.mp4" muted playsinline autoplay preload="auto"></video>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Avaliação">
+        <div class="sheet" id="sheet"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fonts" id="fonts"><span>Fontes</span></div>
+</div>
+
+<script>
+  /* ===== CONFIGURAÇÃO (troque aqui) ===== */
+  const WHATSAPP = "5571992854399";   // DDI + DDD + número, só dígitos. Ex.: 5571999999999
+  const INSTAGRAM = "https://www.instagram.com/dra_tatianelima";                // ex.: https://instagram.com/seuperfil
+  const MAPS      = "";                // link do Google Maps
+  const SITE      = "";                // site (ícone de globo no rodapé)
+  const PHOTO_URL = "img/tatiane.jpg"; // foto da Tatiane (URL ou data URI). Vazio = placeholder
+  /* ====================================== */
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const wa = t => "https://wa.me/" + WHATSAPP + (t ? "?text=" + encodeURIComponent(t) : "");
+  const setLink = (el, href) => href ? el.href = href : el.removeAttribute("href");
+
+  if (PHOTO_URL){ const im = $("#photoimg"); im.src = PHOTO_URL; im.hidden = false; $("#mono").style.display = "none"; }
+  setLink($("#icWa"), wa()); setLink($("#icIg"), INSTAGRAM);
+
+
+  /* abre links externos mesmo onde target=_blank é bloqueado (pré-visualizações, apps) */
+  function abrirExterno(href){
+    let w = null; try { w = window.open(href, "_blank"); if (w) { try { w.opener = null; } catch(e){} } } catch(e){}
+    if (w) return;
+    try { window.top.location.href = href; return; } catch(e){}
+    try { location.href = href; } catch(e){}
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href^='http']");
+    if (!a) return;
+    e.preventDefault(); abrirExterno(a.href);
+  });
+  function copiarTexto(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise((ok, no) => { try { const x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(x); x.select(); document.execCommand("copy") ? ok() : no(); x.remove(); } catch(e){ no(e); } });
+  }
+
+  /* rodapé "Conecte-se" (igual ao vídeo) */
+  $$("[data-foot]").forEach(f => f.innerHTML = `
+    <div class="cn">Conecte-se</div>
+    <div class="icons">
+      <a class="ic" href="${INSTAGRAM || "#"}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+      <a class="ic" href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.6 2.6 5.5 5.6 6.2l1.2-1.2-1.8-1-.8.7c-.9-.4-1.7-1.3-2-2.2l.7-.8-1-1.8z"/></svg></a>
+      <a class="ic" href="${SITE || "#"}" target="_blank" rel="noopener" aria-label="Site"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg></a>
+    </div>
+    <small>© 2026 Tatiane Lima. Todos os direitos reservados.</small>`);
+
+  /* ===== combinações de fontes ===== */
+  const FONTES = {
+    "Clássico leve":   { head:"'Cormorant Garamond',serif", body:"'Jost',system-ui,sans-serif", name:"'Cormorant Garamond',serif", size:"40px", w:500, fsa:".5" },
+    "Editorial":       { head:"'Bodoni Moda',serif",        body:"'Jost',system-ui,sans-serif", name:"'Bodoni Moda',serif",        size:"32px", w:400, fsa:".5" },
+    "Romântico":       { head:"'Cormorant Garamond',serif", body:"'Jost',system-ui,sans-serif", name:"'Allura',cursive",          size:"46px", w:400, fsa:".5" },
+    "Atual (Inter)":   { head:"'Cormorant Garamond',serif", body:"'Inter',system-ui,sans-serif", name:"'Cormorant Garamond',serif", size:"38px", w:500, fsa:"none" },
+  };
+  function aplicaFonte(k){
+    const f = FONTES[k], r = document.documentElement.style;
+    r.setProperty("--f-head", f.head); r.setProperty("--f-body", f.body); r.setProperty("--f-name", f.name);
+    r.setProperty("--name-size", f.size); r.setProperty("--head-w", f.w); r.setProperty("--fsa", f.fsa);
+    $$("#fonts button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    try { localStorage.setItem("vmb-fonte", k); } catch(e){}
+  }
+  Object.keys(FONTES).forEach(k => { const b = document.createElement("button"); b.textContent = k; b.dataset.k = k; b.onclick = () => aplicaFonte(k); $("#fonts").appendChild(b); });
+  let fk = "Clássico leve"; try { fk = localStorage.getItem("vmb-fonte") || fk; } catch(e){}
+  aplicaFonte(FONTES[fk] ? fk : "Clássico leve");
+
+
+
+  /* entrada: toca o vídeo uma vez e some com fade (toque para pular) */
+  (function(){
+    const sp = $("#splash"), v = $("#splashv");
+    let gone = false;
+    const hide = () => { if (gone) return; gone = true; sp.classList.add("out"); setTimeout(() => sp.remove(), 1000); };
+    try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sp.remove(); return; } } catch(e){}
+    v.addEventListener("ended", () => setTimeout(hide, 300));
+    v.addEventListener("error", hide);
+    sp.addEventListener("click", hide);
+    const pl = v.play(); if (pl && pl.catch) pl.catch(() => setTimeout(hide, 1200));
+    setTimeout(hide, 7500);   /* segurança */
+  })();
+
+  /* entradas escalonadas */
+  $$(".view").forEach(v => {
+    [...v.querySelectorAll(".head > *, .body > .btn, .links > *, .sub > *, #procList > *, .grid2 > *, .foot")]
+      .filter(e => e.id !== "procList" && !e.classList.contains("grid2"))
+      .forEach((e, k) => { e.classList.add("rise"); e.style.setProperty("--d", k); });
+  });
+
+
+  /* headline de apresentação (alterna como no vídeo) */
+  const heads = [
+    ["Avaliação interativa", 'Transforme visitantes em <em>potenciais clientes</em> com uma avaliação interativa.'],
+    ["Avaliação interativa", 'Seu Instagram merece <em>mais</em> do que uma lista de links.'],
+    ["Procedimentos", 'Apresente seus serviços de forma <em>clara e profissional.</em>'],
+  ];
+  let h = 0;
+  function showHead(n){
+    const p = $("#pitch"); p.classList.add("out");
+    setTimeout(() => { h = n; $("#eyebrow").textContent = heads[n][0]; $("#headline").innerHTML = heads[n][1]; p.classList.remove("out"); }, 420);
+  }
+  setInterval(() => {
+    if ($("#overlay").classList.contains("open") || !$("#v-home").classList.contains("on")) return;
+    showHead(h === 0 ? 1 : 0);
+  }, 5500);
+
+  const SIM_NAO = ['Sim', 'Não'];
+
+const FICHA_GERAL = [
+  { id: 'gravidez', tema: 'Gestação, alergias e medicamentos', alerta: true, tipo: 'sim-qual', texto: 'Está grávida, amamentando ou há suspeita de gravidez?', resumo: 'Gravidez / amamentação',
+    opcoes: ['Não', 'Estou grávida', 'Estou amamentando', 'Suspeita de gravidez'], abreEm: 'Estou grávida',
+    mensagem: 'Meus parabéns!', detalheLabel: 'Quantos meses de gestação?', detalheTipo: 'numero',
+    detalhePlaceholder: 'Ex: 3', detalheResumo: 'Meses de gestação' },
+  { id: 'alergias', tema: 'Gestação, alergias e medicamentos', alerta: true, tipo: 'sim-qual', texto: 'Tem alergia a cosméticos, henna, tintura, cola, látex, anestésico ou medicamentos?', resumo: 'Alergias',
+    detalhePlaceholder: 'A que você tem alergia?', detalheResumo: 'Alergia a' },
+  { id: 'medicamentos', tema: 'Gestação, alergias e medicamentos', alerta: true, tipo: 'sim-qual', texto: 'Usa algum medicamento de forma contínua?', resumo: 'Medicamentos contínuos',
+    nota: 'Por exemplo: anticoagulante, corticoide, antibiótico, hormônio ou anticoncepcional.',
+    detalhePlaceholder: 'Quais?', detalheResumo: 'Quais medicamentos' },
+  { id: 'condicoes', tema: 'Saúde e cicatrização', alerta: true, tipo: 'multipla', texto: 'Tem alguma destas condições? Marque todas que se aplicam.', resumo: 'Condições de saúde',
+    opcoes: ['Diabetes', 'Problema de coagulação', 'Alteração hormonal', 'Doença autoimune', 'Dermatite, psoríase ou rosácea', 'Câncer em tratamento', 'Nenhuma'] },
+  { id: 'cicatrizacao', tema: 'Saúde e cicatrização', alerta: true, tipo: 'sim-qual', texto: 'Tem tendência a queloide ou cicatrização difícil?', resumo: 'Queloide / cicatrização',
+    detalhePlaceholder: 'Conte rapidamente', detalheResumo: 'Detalhe' },
+];
+
+const SERVICOS = [
+  {
+    id: 'sobrancelhas',
+    nome: 'Design de Sobrancelhas',
+    descricao: 'Desenho e harmonia para o seu rosto',
+    perguntas: [
+      { id: 'jaFezDesign', tema: 'Seu histórico', tipo: 'escolha', texto: 'Já fez design de sobrancelhas antes?', resumo: 'Já fez design de sobrancelhas', opcoes: SIM_NAO },
+      { id: 'tecnicasAnteriores', tema: 'Seu histórico', alerta: true, tipo: 'multipla', texto: 'Já fez alguma destas técnicas nas sobrancelhas?', resumo: 'Técnicas já feitas nas sobrancelhas',
+        opcoes: ['Henna', 'Tintura', 'Brow lamination', 'Micropigmentação ou microblading', 'Nenhuma'] },
+      { id: 'comoRetira', tema: 'Seu histórico', tipo: 'multipla', texto: 'Como você costuma retirar os pelos?', resumo: 'Como retira os pelos',
+        opcoes: ['Pinça', 'Cera', 'Linha', 'Navalha', 'Não retiro'] },
+      { id: 'reacaoOlhos', tema: 'Pele e cuidados', alerta: true, tipo: 'sim-qual', texto: 'Já teve reação alérgica a henna, tintura, cola ou cosméticos na região dos olhos?', resumo: 'Reação na região dos olhos',
+        detalhePlaceholder: 'Qual produto e qual reação?', detalheResumo: 'Produto e reação' },
+      { id: 'acidos6meses', tema: 'Pele e cuidados', alerta: true, tipo: 'sim-qual', texto: 'Usa ou usou nos últimos 6 meses ácidos, retinoico ou Roacutan (isotretinoína)?', resumo: 'Ácidos / retinoico / Roacutan (6 meses)',
+        detalhePlaceholder: 'Qual e quando?', detalheResumo: 'Qual e quando' },
+      { id: 'peleSensivelRegiao', tema: 'Pele e cuidados', alerta: true, tipo: 'sim-qual', texto: 'Tem dermatite, feridas, espinhas ou irritação na região das sobrancelhas?', resumo: 'Irritação na região das sobrancelhas',
+        detalhePlaceholder: 'Conte rapidamente', detalheResumo: 'Detalhe' },
+      { id: 'produtoCrescimento', tema: 'Pele e cuidados', tipo: 'sim-qual', texto: 'Usa ou já usou produto para crescimento de cílios ou sobrancelhas?', resumo: 'Produto de crescimento',
+        detalhePlaceholder: 'Qual produto?', detalheResumo: 'Produto' },
+      { id: 'resultadoDesejado', tema: 'O que você espera', tipo: 'escolha', texto: 'Qual resultado você prefere?', resumo: 'Resultado desejado',
+        opcoes: ['Natural', 'Marcado', 'Bem definido', 'Quero a indicação da profissional'] },
+      { id: 'queixasSobrancelha', tema: 'O que você espera', tipo: 'multipla', texto: 'O que mais te incomoda hoje?', resumo: 'Queixas nas sobrancelhas',
+        opcoes: ['Falhas', 'Assimetria', 'Pelos fora do desenho', 'Formato que não combina com meu rosto', 'Cor'] },
+      { id: 'preencheSobrancelha', tema: 'O que você espera', tipo: 'escolha', texto: 'Você costuma preencher as sobrancelhas com lápis, sombra ou pó?', resumo: 'Preenche as sobrancelhas',
+        opcoes: ['Todos os dias', 'Às vezes', 'Nunca'] },
+      { id: 'obsSobrancelha', tema: 'Para finalizar', opcional: true, tipo: 'texto-longo', texto: 'Quer contar mais alguma coisa sobre o que espera?', resumo: 'Observações (sobrancelhas)', placeholder: 'Opcional' },
+    ],
+  },
+  {
+    id: 'limpeza',
+    nome: 'Limpeza de Pele',
+    descricao: 'Pele limpa, renovada e sem impurezas',
+    perguntas: [
+      { id: 'tipoPele', tema: 'Sua pele', tipo: 'escolha', texto: 'Como você descreve sua pele?', resumo: 'Tipo de pele',
+        opcoes: ['Oleosa', 'Seca', 'Mista', 'Normal', 'Sensível'] },
+      { id: 'queixasPele', tema: 'Sua pele', tipo: 'multipla', texto: 'O que mais te incomoda na pele?', resumo: 'Queixas na pele',
+        opcoes: ['Acne', 'Cravos', 'Poros dilatados', 'Oleosidade', 'Manchas ou melasma', 'Falta de viço', 'Vermelhidão ou sensibilidade'] },
+      { id: 'espremeCravos', tema: 'Sua pele', tipo: 'escolha', texto: 'Costuma espremer espinhas ou cravos em casa?', resumo: 'Espreme espinhas / cravos', opcoes: SIM_NAO },
+      { id: 'ultimaLimpeza', tema: 'Rotina de cuidados', tipo: 'escolha', texto: 'Quando fez a última limpeza de pele?', resumo: 'Última limpeza de pele',
+        opcoes: ['Nunca fiz', 'Há menos de 3 meses', 'De 3 a 6 meses', 'Há mais de 6 meses'] },
+      { id: 'rotinaPele', tema: 'Rotina de cuidados', tipo: 'multipla', texto: 'Quais cuidados você faz em casa?', resumo: 'Rotina em casa',
+        opcoes: ['Sabonete facial', 'Hidratante', 'Protetor solar', 'Sérum ou ácidos', 'Maquiagem diária', 'Nenhum'] },
+      { id: 'protetorSolar', tema: 'Rotina de cuidados', tipo: 'escolha', texto: 'Com que frequência usa protetor solar no rosto?', resumo: 'Uso de protetor solar',
+        opcoes: ['Todos os dias', 'Às vezes', 'Raramente', 'Nunca'] },
+      { id: 'acidos6meses', tema: 'Segurança do procedimento', alerta: true, tipo: 'sim-qual', texto: 'Usa ou usou nos últimos 6 meses ácidos, retinoico ou Roacutan (isotretinoína)?', resumo: 'Ácidos / retinoico / Roacutan (6 meses)',
+        detalhePlaceholder: 'Qual e quando?', detalheResumo: 'Qual e quando' },
+      { id: 'procedimentoFacial', tema: 'Segurança do procedimento', alerta: true, tipo: 'sim-qual', texto: 'Fez peeling, laser, microagulhamento, preenchimento ou toxina botulínica recentemente?', resumo: 'Procedimento facial recente',
+        detalhePlaceholder: 'Qual e quando?', detalheResumo: 'Qual e quando' },
+      { id: 'herpesLabial', tema: 'Segurança do procedimento', alerta: true, tipo: 'escolha', texto: 'Tem herpes labial recorrente?', resumo: 'Herpes labial recorrente', opcoes: SIM_NAO },
+      { id: 'peleLesionada', tema: 'Hoje', alerta: true, tipo: 'sim-qual', texto: 'Hoje há ferida, queimadura de sol, acne muito inflamada ou irritação no rosto?', resumo: 'Lesão ou irritação no rosto hoje',
+        detalhePlaceholder: 'Conte rapidamente', detalheResumo: 'Detalhe' },
+      { id: 'obsPele', tema: 'Hoje', opcional: true, tipo: 'texto-longo', texto: 'Quer contar mais alguma coisa sobre a sua pele?', resumo: 'Observações (pele)', placeholder: 'Opcional' },
+    ],
+  },
+];
+
+const CONSENT = "Declaro que as informações prestadas nesta ficha são verdadeiras e que não omiti nenhuma condição de saúde. Autorizo a Viva Mais Bella a utilizar estes dados exclusivamente para avaliação e realização do meu atendimento, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Estou ciente de que devo comunicar qualquer alteração no meu estado de saúde.";
+
+/* ===== FICHA DE ANAMNESE (dentro do visual da página) ===== */
+let ans = {}, det = {}, sel = [], pi = 0, pages = [], name = "", nasc = "", tel = "", assin = "", okTermo = false;
+const overlay = $("#overlay"), sheet = $("#sheet");
+const QMAP = {}; [...FICHA_GERAL, ...SERVICOS.flatMap(s => s.perguntas)].forEach(q => QMAP[q.id] = q);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+const openQuiz = () => { pi = 0; pages = buildPages(); overlay.classList.add("open"); render(); };
+$("#start").onclick = openQuiz;
+overlay.addEventListener("click", e => { if (e.target === overlay) closeQuiz(); });
+function closeQuiz(){ overlay.classList.remove("open"); }
+
+function groups(list){
+  const out = [];
+  list.forEach(q => { const t = q.tema || "", l = out[out.length-1];
+    if (l && l.tema === t && l.qs.length < 3) l.qs.push(q); else out.push({ tema: t, qs: [q] }); });
+  return out;
+}
+function buildPages(){
+  const seen = new Set(), P = [{ t: "servicos" }, { t: "dados" }];
+  const add = (list, fallback, rotulo) => {
+    const fresh = list.filter(q => !seen.has(q.id)); fresh.forEach(q => seen.add(q.id));
+    groups(fresh).forEach(g => P.push({ t: "grupo", rotulo, titulo: g.tema || fallback, qs: g.qs }));
+  };
+  add(FICHA_GERAL, "Sua saúde", "Ficha de saúde");
+  SERVICOS.filter(s => sel.includes(s.id)).forEach(s => add(s.perguntas, s.nome, s.nome));
+  P.push({ t: "termo" }, { t: "final" });
+  return P;
+}
+const maskDate = v => { v = v.replace(/\D/g,"").slice(0,8); return v.length>4 ? v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4) : v.length>2 ? v.slice(0,2)+"/"+v.slice(2) : v; };
+const maskTel = v => { v = v.replace(/\D/g,"").slice(0,11); return v.length>7 ? `(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}` : v.length>2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v; };
+const dateOk = v => { const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if(!m) return false;
+  const d=+m[1], mo=+m[2], y=+m[3], dt=new Date(y,mo-1,d);
+  return dt.getFullYear()===y && dt.getMonth()===mo-1 && dt.getDate()===d && y>=1900 && dt<=new Date(); };
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.6 2.6 5.5 5.6 6.2l1.2-1.2-1.8-1-.8.7c-.9-.4-1.7-1.3-2-2.2l.7-.8-1-1.8z"/></svg>';
+
+function header(){
+  const w = Math.min(pi / (pages.length - 1), 1) * 100;
+  return `<div class="top"><div class="bar"><i style="width:${w}%"></i></div><button class="close" aria-label="Fechar" onclick="closeQuiz()">×</button></div>`;
+}
+const opensDetail = q => q.tipo === "sim-qual" && ans[q.id] && ans[q.id] === (q.abreEm || "Sim");
+
+function qHTML(q){
+  const v = ans[q.id], t = q.tipo;
+  let h = `<div class="qb"><div class="qt">${q.texto}</div>`;
+  if (q.nota) h += `<div class="hint">${q.nota}</div>`;
+  if (t === "texto" || t === "numero")
+    h += `<input type="text" data-in="${q.id}" ${t==="numero"?'inputmode="numeric"':""} placeholder="${esc(q.placeholder||"")}" value="${esc(v||"")}">`;
+  else if (t === "texto-longo")
+    h += `<textarea data-in="${q.id}" rows="3" placeholder="${esc(q.placeholder||"")}">${esc(v||"")}</textarea>`;
+  else {
+    const multi = t === "multipla", ops = q.opcoes || SIM_NAO;
+    h += `<div class="opts ${ops.length===2&&!multi?"two":""}">` + ops.map(o => {
+      const on = multi ? (v||[]).includes(o) : v === o;
+      return `<button type="button" class="opt ${multi?"chk":""} ${on?"sel":""}" data-q="${q.id}" data-v="${esc(o)}">${esc(o)}</button>`;
+    }).join("") + `</div>`;
+    if (t === "sim-qual"){
+      h += `<div class="dt" id="dt-${q.id}" ${opensDetail(q)?"":"hidden"}>`;
+      if (q.mensagem) h += `<div class="msg">${q.mensagem}</div>`;
+      h += `${q.detalheLabel?`<label class="fl">${q.detalheLabel}</label>`:""}<input type="text" data-det="${q.id}" ${q.detalheTipo==="numero"?'inputmode="numeric"':""} placeholder="${esc(q.detalhePlaceholder||"")}" value="${esc(det[q.id]||"")}"></div>`;
+    }
+  }
+  return h + `</div>`;
+}
+function answered(q){
+  if (q.opcional) return true;
+  const v = ans[q.id];
+  return q.tipo === "multipla" ? !!(v && v.length) : !!(v && String(v).trim());
+}
+function pageOk(p){
+  if (p.t === "servicos") return sel.length > 0;
+  if (p.t === "dados") return name.length >= 2 && dateOk(nasc) && tel.replace(/\D/g,"").length >= 10;
+  if (p.t === "grupo") return p.qs.every(answered);
+  if (p.t === "termo") return okTermo && assin.trim().length >= 3;
+  return true;
+}
+function isAlert(q){
+  const v = ans[q.id]; if (!q.alerta || !v) return false;
+  return q.tipo === "multipla" ? v.some(x => x !== "Nenhuma") : v !== "Não";
+}
+function allQs(){ return pages.filter(p => p.t === "grupo").flatMap(p => p.qs); }
+function fmt(q){
+  const v = ans[q.id]; let r = q.tipo === "multipla" ? v.join(", ") : v;
+  if (opensDetail(q) && det[q.id]) r += ` (${q.detalheResumo || "Detalhe"}: ${det[q.id]})`;
+  return r;
+}
+
+function render(){
+  const p = pages[pi], last = pi === pages.length - 1;
+  let h = header() + `<div class="qfade">`;
+  const nav = (txt, extra) => `<button class="btn" id="next" aria-disabled="${pageOk(p)?"false":"true"}">${txt}</button>${pi>0?`<button class="back" onclick="back()">← Voltar</button>`:""}`;
+  if (p.t === "servicos"){
+    h += `<div class="step">Ficha de anamnese</div><div class="q">Quais serviços você vai realizar?</div><p class="hint">Pode escolher mais de um. Leva cerca de 2 minutos.</p>
+      <div class="opts">${SERVICOS.map(s => `<button type="button" class="opt chk ${sel.includes(s.id)?"sel":""}" data-s="${s.id}"><span>${s.nome}<small class="sd">${s.descricao}</small></span></button>`).join("")}</div>
+      <div style="height:14px"></div>` + nav("Continuar");
+  } else if (p.t === "dados"){
+    h += `<div class="step">Seus dados</div><div class="q">Vamos começar: me conta um pouco sobre você</div>
+      <label class="fl">Nome completo</label><input type="text" id="nome" placeholder="Digite seu nome" autocomplete="name" value="${esc(name)}">
+      <label class="fl">Data de nascimento</label><input type="text" id="nasc" placeholder="dd/mm/aaaa" inputmode="numeric" autocomplete="bday" maxlength="10" value="${esc(nasc)}">
+      <label class="fl">Telefone (WhatsApp)</label><input type="text" id="tel" placeholder="(71) 99999-9999" inputmode="tel" autocomplete="tel" maxlength="15" value="${esc(tel)}">` + nav("Continuar") + `<p class="lgpd">Seus dados são usados apenas para o seu atendimento.</p>`;
+  } else if (p.t === "grupo"){
+    h += `<div class="step">${p.rotulo}</div><div class="q">${p.titulo}</div>${p.qs.map(qHTML).join("")}` + nav("Continuar");
+  } else if (p.t === "termo"){
+    h += `<div class="step">Última etapa</div><div class="q">Confirmação</div>
+      <button type="button" class="opt chk ${okTermo?"sel":""}" id="termo" style="align-items:flex-start;font-size:11.5px;line-height:1.5"><span>${CONSENT}</span></button>
+      <div style="height:12px"></div><label class="fl">Digite seu nome completo como assinatura</label>
+      <input type="text" id="assin" placeholder="Seu nome completo" autocomplete="name" value="${esc(assin)}">` + nav("Revisar e enviar");
+  } else {
+    const al = allQs().filter(isAlert);
+    h += `<div class="step">Quase lá</div><div class="q">Tudo pronto, ${esc(name.split(" ")[0])}!</div>
+      <p class="hint">Sua ficha está organizada. Toque abaixo e a Tatiane recebe tudo no WhatsApp e te responde com o próximo passo.</p>
+      ${al.length ? `<div class="alert"><b>Pontos de atenção que você informou</b><br>${al.map(q => (q.resumo||q.texto) + ": " + fmt(q)).map(esc).join("<br>")}</div>` : ""}
+      <a class="btn" id="send" target="_blank" rel="noopener">${WA_ICON} Enviar ficha pelo WhatsApp</a>
+      <button class="btn ghost" id="copy" type="button">Copiar ficha</button>
+      <p class="hint" id="copyinfo" style="margin:8px 0 0;text-align:center">Se o WhatsApp não abrir, toque em "Copiar ficha" e cole na conversa com a Tatiane: (71) 99285-4399.</p>
+      <button class="back" onclick="back()">← Voltar</button>`;
+  }
+  sheet.innerHTML = h + `</div>`;
+  sheet.scrollTop = 0;
+  if (last){ $("#send").href = wa(msg());
+    $("#copy").onclick = () => copiarTexto(msg()).then(() => { $("#copy").textContent = "Ficha copiada"; }, () => { $("#copy").textContent = "Não consegui copiar"; }); }
+  wire(p);
+}
+function refresh(){ const n = $("#next"); if (n) n.setAttribute("aria-disabled", pageOk(pages[pi]) ? "false" : "true"); }
+function wire(p){
+  const next = $("#next");
+  if (next) next.onclick = () => {
+    if (next.getAttribute("aria-disabled") !== "false") return;
+    if (p.t === "servicos") pages = buildPages();
+    pi++; render();
+  };
+  sheet.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    const id = b.dataset.s; sel = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id];
+    b.classList.toggle("sel"); refresh();
+  });
+  const inN = $("#nome"), inD = $("#nasc"), inT = $("#tel");
+  if (inN){
+    const upd = () => { name = inN.value.trim(); nasc = inD.value; tel = inT.value; refresh(); };
+    inD.addEventListener("input", () => { inD.value = maskDate(inD.value); upd(); });
+    inT.addEventListener("input", () => { inT.value = maskTel(inT.value); upd(); });
+    inN.addEventListener("input", upd);
+  }
+  sheet.querySelectorAll("[data-in]").forEach(e => e.addEventListener("input", () => { ans[e.dataset.in] = e.value; refresh(); }));
+  sheet.querySelectorAll("[data-det]").forEach(e => e.addEventListener("input", () => { det[e.dataset.det] = e.value; }));
+  sheet.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    const q = QMAP[b.dataset.q], o = b.dataset.v, box = b.parentElement;
+    if (q.tipo === "multipla"){
+      let cur = ans[q.id] || [];
+      if (o === "Nenhuma") cur = cur.includes(o) ? [] : [o];
+      else { cur = cur.filter(x => x !== "Nenhuma"); cur = cur.includes(o) ? cur.filter(x => x !== o) : [...cur, o]; }
+      ans[q.id] = cur;
+      box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", cur.includes(x.dataset.v)));
+    } else {
+      ans[q.id] = o;
+      box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+      const dt = $("#dt-" + q.id); if (dt) dt.hidden = !opensDetail(q);
+    }
+    refresh();
+  });
+  const tm = $("#termo"); if (tm) tm.onclick = () => { okTermo = !okTermo; tm.classList.toggle("sel", okTermo); refresh(); };
+  const as = $("#assin"); if (as) as.addEventListener("input", () => { assin = as.value; refresh(); });
+}
+function back(){ if (pi > 0){ pi--; render(); } }
+function msg(){
+  const sv = SERVICOS.filter(s => sel.includes(s.id)).map(s => s.nome).join(" e ");
+  const qs = allQs().filter(q => ans[q.id] && (q.tipo === "multipla" ? ans[q.id].length : String(ans[q.id]).trim()));
+  const al = qs.filter(isAlert), rest = qs.filter(q => !isAlert(q));
+  return `Olá! Sou ${name} e preenchi a ficha de anamnese no site da Tatiane Lima.\n\n` +
+    `Serviços: ${sv}\n• Nome: ${name}\n• Data de nascimento: ${nasc}\n• Telefone: ${tel}\n` +
+    (al.length ? `\nATENÇÃO\n` + al.map(q => `• ${q.resumo || q.texto}: ${fmt(q)}`).join("\n") + "\n" : "") +
+    `\nRespostas\n` + rest.map(q => `• ${q.resumo || q.texto}: ${fmt(q)}`).join("\n") +
+    `\n\nTermo aceito e assinado digitalmente por: ${assin.trim()}\nPode me orientar sobre o próximo passo?`;
+}
+</script>
+</body>
+</html>
