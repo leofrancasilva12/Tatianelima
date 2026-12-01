@@ -322,32 +322,6 @@
 
 
 
-  /* som suave de abertura: gerado no código (sem arquivo). Celulares só liberam som depois do primeiro toque */
-  (function(){
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    let ctx = null, tocou = false;
-    function chime(){
-      if (tocou) return; 
-      try {
-        ctx = ctx || new AC();
-        if (ctx.state === "suspended") { ctx.resume(); }
-        if (ctx.state !== "running") return;
-        tocou = true;
-        const t0 = ctx.currentTime + 0.05, out = ctx.createGain(); out.gain.value = 0.9; out.connect(ctx.destination);
-        const eco = ctx.createDelay(); eco.delayTime.value = 0.22; const fb = ctx.createGain(); fb.gain.value = 0.35;
-        const eg = ctx.createGain(); eg.gain.value = 0.4; eco.connect(fb); fb.connect(eco); eco.connect(eg); eg.connect(out);
-        [[523.25,0],[659.25,0.28],[783.99,0.56],[1046.5,0.9]].forEach(([f,d]) => {
-          const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f;
-          const a = t0 + d; g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.07, a + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, a + 1.9);
-          o.connect(g); g.connect(out); g.connect(eco); o.start(a); o.stop(a + 2);
-        });
-      } catch(e){}
-    }
-    window.__chime = chime;
-    chime();   /* tenta já ao abrir (funciona em alguns computadores) */
-    ["pointerdown","touchstart","keydown","click"].forEach(ev => addEventListener(ev, function f(){ chime(); if (tocou) ["pointerdown","touchstart","keydown","click"].forEach(x => removeEventListener(x, f, true)); }, true));
-  })();
-
   /* entrada: toca o vídeo uma vez e some com fade (toque para pular) */
   (function(){
     const sp = $("#splash"), v = $("#splashv");
